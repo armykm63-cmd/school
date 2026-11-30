@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GISIS | Global Institute of Security & Investigative Studies</title>
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-panel: #111827;
+            --bg-card: #182234;
+            --border-color: #28354d;
+            --accent-gold: #d4af37;
+            --accent-gold-hover: #e7c349;
+            --accent-blue: #3b82f6;
+            --accent-red: #ef4444;
+            --accent-green: #10b981;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        a { color: var(--accent-gold); text-decoration: none; cursor: pointer; }
+        a:hover { text-decoration: underline; }
+        .hidden { display: none !important; }
+
+        /* Crime Scene Hazard Bar */
+        .crime-tape {
+            background: repeating-linear-gradient(
+                -45deg,
+                #d4af37,
+                #d4af37 14px,
+                #0f172a 14px,
+                #0f172a 28px
+            );
+            height: 8px;
+            width: 100%;
+        }
+
+        /* Top Leadership Banner */
+        .faculty-bar {
+            background: linear-gradient(90deg, #070a12, #151e30, #070a12);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.6rem 2rem;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            color: var(--text-muted);
+        }
+        .faculty-bar strong { color: var(--accent-gold); }
+
+        /* Navbar */
+        .navbar {
+            background: #060911;
+            border-bottom: 2px solid var(--accent-gold);
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .brand { display: flex; align-items: center; gap: 14px; }
+        .brand-text h1 { font-size: 1.1rem; letter-spacing: 1px; color: #fff; text-transform: uppercase; }
+        .brand-text span { font-size: 0.78rem; color: var(--accent-gold); display: block; letter-spacing: 0.5px; }
+        .nav-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+        .nav-links button {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 7px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .nav-links button:hover, .nav-links button.active-nav {
+            background: var(--bg-card);
+            color: var(--accent-gold);
+        }
+        .badge-role {
+            background: var(--accent-gold);
+            color: #000;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        /* Layout Containers */
+        .container { max-width: 1240px; width: 100%; margin: 2rem auto; padding: 0 1.5rem; flex: 1; }
+        .card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.6rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+        }
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.85rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .card-header h2, .card-header h3 { color: #fff; font-size: 1.25rem; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.5rem; }
+
+        /* Forms & Controls */
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.35rem; font-size: 0.86rem; color: var(--text-muted); font-weight: 600; }
+        input[type="text"], input[type="email"], input[type="password"], textarea, select {
+            width: 100%;
+            padding: 0.68rem 0.9rem;
+            background: #080c14;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: #fff;
+            font-size: 0.94rem;
+            font-family: inherit;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.65rem 1.25rem;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+        .btn-gold { background: var(--accent-gold); color: #090d16; }
+        .btn-gold:hover { background: var(--accent-gold-hover); }
+        .btn-blue { background: var(--accent-blue); color: #fff; }
+        .btn-blue:hover { background: #2563eb; }
+        .btn-green { background: var(--accent-green); color: #fff; }
+        .btn-red { background: var(--accent-red); color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid var(--accent-gold); color: var(--accent-gold); }
+        .btn-outline:hover { background: var(--accent-gold); color: #000; }
+        .btn-sm { padding: 0.38rem 0.78rem; font-size: 0.8rem; }
+
+        /* Notification Banner */
+        #alert-box {
+            padding: 0.9rem 1.2rem;
+            border-radius: 6px;
+            margin-bottom: 1.4rem;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+        .alert-success { background: rgba(16, 185, 129, 0.16); border: 1px solid var(--accent-green); color: #6ee7b7; }
+        .alert-warning { background: rgba(212, 175, 55, 0.16); border: 1px solid var(--accent-gold); color: #fde047; }
+        .alert-danger { background: rgba(239, 68, 68, 0.16); border: 1px solid var(--accent-red); color: #fca5a5; }
+
+        /* Tables */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+        th, td { padding: 0.78rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; }
+        th { background: #0c121e; color: var(--accent-gold); text-transform: uppercase; font-size: 0.76rem; letter-spacing: 0.6px; }
+        tr:hover { background: rgba(255,255,255,0.02); }
+
+        /* 4-Page Course Lecture Styling */
+        .lecture-page {
+            background: #0c121e;
+            border-left: 4px solid var(--accent-gold);
+            padding: 1.75rem 2.1rem;
+            margin-bottom: 1.6rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+        }
+        .lecture-page h3 { color: var(--accent-gold); margin-bottom: 0.95rem; border-bottom: 1px solid #222e44; padding-bottom: 0.45rem; font-size: 1.15rem; }
+        .lecture-page p { margin-bottom: 0.95rem; color: #e2e8f0; }
+        .lecture-page ul, .lecture-page ol { margin-left: 1.55rem; margin-bottom: 1rem; color: #cbd5e1; }
+        .lecture-page li { margin-bottom: 0.5rem; }
+        .page-tag {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: #000;
+            font-weight: 800;
+            font-size: 0.72rem;
+            padding: 3px 9px;
+            border-radius: 3px;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Lock Screen Emblem Glow */
+        .emblem-hero {
+            filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.28));
+            margin-bottom: 0.75rem;
+        }
+        .leadership-plaque {
+            background: linear-gradient(180deg, #0d1422 0%, #141d30 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 6px;
+            padding: 0.9rem 1.2rem;
+            margin-top: 1.25rem;
+        }
+        footer {
+            text-align: center;
+            padding: 1.8rem;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
+            background: #060911;
+        }
+    </style>
+</head>
+<body>
+
+<div class="crime-tape"></div>
+<div class="faculty-bar">
+    <span><strong>GLOBAL INSTITUTE OF SECURITY &amp; INVESTIGATIVE STUDIES (GISIS)</strong> — Chartered Civilian Academy</span>
+    <span>Administration: <strong>Graham Stanley</strong> &nbsp;|&nbsp; Honorary Vice Principal: <strong>Ranjit Biswas</strong></span>
+</div>
+
+<!-- ===================================================================== -->
+<!-- 1. LOCKED HOMEPAGE (EMAIL-ONLY LOGIN & VETTED REGISTRATION)           -->
+<!-- ===================================================================== -->
+<div id="locked-portal" class="container" style="max-width: 1080px; margin-top: 2rem;">
+    <div style="text-align: center; margin-bottom: 2.2rem;">
+        <!-- Custom High-Detail Crime Scene & Investigative Shield SVG Logo -->
+        <div class="emblem-hero">
+            <svg width="118" height="118" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1e293b"/>
+                        <stop offset="100%" stop-color="#090d16"/>
+                    </linearGradient>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f3d06b"/>
+                        <stop offset="50%" stop-color="#d4af37"/>
+                        <stop offset="100%" stop-color="#9a7b1c"/>
+                    </linearGradient>
+                </defs>
+                <!-- Outer Laurel / Technical Ring -->
+                <circle cx="70" cy="70" r="65" fill="none" stroke="#28354d" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <circle cx="70" cy="70" r="60" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" opacity="0.6"/>
+                <!-- Main Crest Shield -->
+                <path d="M70 12 L118 30 V68 C118 99 97 119 70 128 C43 119 22 99 22 68 V30 Z" fill="url(#shieldGrad)" stroke="url(#goldGrad)" stroke-width="3.5"/>
+                <path d="M70 18 L112 34 V67 C112 94 94 112 70 121 C46 112 28 94 28 67 V34 Z" fill="none" stroke="#3b82f6" stroke-width="1" opacity="0.55"/>
+                
+                <!-- Diagonal Crime Scene Barrier Tape -->
+                <g transform="rotate(-14 70 46)">
+                    <rect x="23" y="40" width="94" height="9" fill="#d4af37" opacity="0.92"/>
+                    <line x1="28" y1="40" x2="23" y2="49" stroke="#090d16" stroke-width="3"/>
+                    <line x1="40" y1="40" x2="35" y2="49" stroke="#090d16" stroke-width="3"/>
+                    <line x1="52" y1="40" x2="47" y2="49" stroke="#090d16" stroke-width="3"/>
+                    <line x1="64" y1="40" x2="59" y2="49" stroke="#090d16" stroke-width="3"/>
+                    <line x1="76" y1="40" x2="71" y2="49" stroke="#090d16" stroke-width="3"/>
+                    <line x1="88" y1="40" x2="83" y2="49" stroke="#090d16" stroke-width="3"/>
+                    <line x1="100" y1="40" x2="95" y2="49" stroke="#090d16" stroke-width="3"/>
+                    <line x1="112" y1="40" x2="107" y2="49" stroke="#090d16" stroke-width="3"/>
+                </g>
+
+                <!-- Evidence Marker Tent "01" -->
+                <polygon points="36,95 45,76 54,95" fill="#d4af37" stroke="#090d16" stroke-width="1"/>
+                <text x="45" y="92" font-size="7" font-weight="bold" fill="#090d16" text-anchor="middle">01</text>
+
+                <!-- Forensic Magnifying Lens & Reticle -->
+                <circle cx="72" cy="73" r="24" fill="#070b14" stroke="#3b82f6" stroke-width="3.5"/>
+                <circle cx="72" cy="73" r="20" fill="none" stroke="url(#goldGrad)" stroke-width="1.2"/>
+                <!-- Biometric Fingerprint Arcs Inside Lens -->
+                <path d="M63 75 C63 66, 81 66, 81 75" fill="none" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M66 78 C66 70, 78 70, 78 78" fill="none" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M69 81 C69 74, 75 74, 75 81" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Precision Crosshairs -->
+                <line x1="72" y1="53" x2="72" y2="61" stroke="#94a3b8" stroke-width="1.2"/>
+                <line x1="72" y1="85" x2="72" y2="93" stroke="#94a3b8" stroke-width="1.2"/>
+                <line x1="52" y1="73" x2="60" y2="73" stroke="#94a3b8" stroke-width="1.2"/>
+                <line x1="84" y1="73" x2="92" y2="73" stroke="#94a3b8" stroke-width="1.2"/>
+                <!-- Magnifier Handle -->
+                <line x1="89" y1="90" x2="106" y2="107" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round"/>
+                <line x1="89" y1="90" x2="106" y2="107" stroke="#090d16" stroke-width="2" stroke-dasharray="3,3"/>
+            </svg>
+        </div>
+
+        <h1 style="font-size: 1.95rem; letter-spacing: 1.5px; color: #fff;">GLOBAL INSTITUTE OF SECURITY &amp; INVESTIGATIVE STUDIES</h1>
+        <p style="color: var(--accent-gold); font-weight: 700; letter-spacing: 1.1px; font-size: 0.92rem; margin-top: 0.25rem;">
+            ONLINE COLLEGE OF CRIMINAL INVESTIGATION, FORENSICS, GLOBAL SECURITY &amp; COUNTER-TRAFFICKING
+        </p>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.35rem;">
+            🔒 RESTRICTED ACADEMIC GATEWAY — AUTHORIZED CADETS &amp; ADMINISTRATION ONLY
+        </p>
+    </div>
+
+    <div id="lock-alert"></div>
+
+    <div class="grid-2">
+        <!-- LOGIN CARD (STRICT EMAIL + PASSWORD ONLY, NO EXPOSED HINTS) -->
+        <div class="card">
+            <div class="card-header">
+                <h2>🔐 Cadet &amp; Administration Login</h2>
+                <span class="badge-role">Locked Entry</span>
+            </div>
+            <form id="login-form" autocomplete="off">
+                <div class="form-group">
+                    <label>Registered Email Address</label>
+                    <input type="email" id="login-email" placeholder="Enter your registered email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 0.4rem;">AUTHENTICATE &amp; ENTER CLASSROOM</button>
+            </form>
+
+            <div class="leadership-plaque">
+                <p style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 0.45rem;">
+                    <strong>College Governance &amp; Leadership Wall</strong>
+                </p>
+                <p style="font-size: 0.9rem; margin-bottom: 0.25rem;">
+                    • Administration: <strong style="color: var(--accent-gold);">Graham Stanley</strong>
+                </p>
+                <p style="font-size: 0.9rem; margin-bottom: 0.55rem;">
+                    • Honorary Vice Principal: <strong style="color: var(--accent-gold);">Ranjit Biswas</strong>
+                </p>
+                <p style="font-size: 0.78rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 0.5rem;">
+                    <em>All student registrations remain locked in pending status until vetted and approved by Administration.</em>
+                </p>
+            </div>
+        </div>
+
+        <!-- REGISTRATION CARD -->
+        <div class="card">
+            <div class="card-header">
+                <h2>📝 Cadet Admission Application</h2>
+                <span style="color: var(--accent-blue); font-size: 0.8rem; font-weight: 700;">Admin Vetting Required</span>
+            </div>
+            <form id="register-form" autocomplete="off">
+                <div class="form-group">
+                    <label>Full Legal Name</label>
+                    <input type="text" id="reg-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="reg-email" placeholder="Enter your email address" required>
+                </div>
+                <div class="form-group">
+                    <label>Create Account Password</label>
+                    <input type="password" id="reg-password" placeholder="Create a secure password" required>
+                </div>
+                <div class="form-group">
+                    <label>Vetting Question 1: Academic or Professional Background</label>
+                    <input type="text" id="reg-bg" placeholder="State your academic or security background" required>
+                </div>
+                <div class="form-group">
+                    <label>Vetting Question 2: Primary Area of Study &amp; Objectives</label>
+                    <textarea id="reg-motivation" rows="2" placeholder="Describe your primary investigative or security study objectives..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-blue" style="width: 100%;">SUBMIT APPLICATION FOR ADMIN APPROVAL</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- 2. AUTHENTICATED ACADEMY PORTAL (CLASSROOM, ROSTER, EXAMS, ADMIN)     -->
+<!-- ===================================================================== -->
+<div id="authenticated-portal" class="hidden" style="display:flex; flex-direction:column; flex:1;">
+    <nav class="navbar">
+        <div class="brand">
+            <svg width="46" height="46" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                <path d="M70 12 L118 30 V68 C118 99 97 119 70 128 C43 119 22 99 22 68 V30 Z" fill="#111827" stroke="#d4af37" stroke-width="4"/>
+                <line x1="25" y1="48" x2="115" y2="36" stroke="#d4af37" stroke-width="6" stroke-dasharray="7,5"/>
+                <circle cx="72" cy="73" r="23" fill="#090d16" stroke="#3b82f6" stroke-width="4"/>
+                <line x1="89" y1="90" x2="106" y2="107" stroke="#d4af37" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+            <div class="brand-text">
+                <h1>Global Institute of Security &amp; Investigative Studies</h1>
+                <span>Criminal Investigation • Forensics • Global Security • Counter-Trafficking</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <button id="nav-classroom" class="active-nav" onclick="switchTab('classroom')">Classroom &amp; Courses</button>
+            <button id="nav-roster" onclick="switchTab('roster')">Student Roster</button>
+            <button id="nav-exams" onclick="switchTab('exams')">Examinations</button>
+            <button id="nav-admin" class="hidden" style="border: 1px solid var(--accent-gold); color: var(--accent-gold);" onclick="switchTab('admin')">Admin Command</button>
+            <span id="user-badge" class="badge-role"></span>
+            <button onclick="logout()" style="color: #fca5a5;">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="app-alert"></div>
+
+        <!-- TAB A: CLASSROOM & COURSES -->
+        <div id="tab-classroom">
+            <div class="card" style="background: linear-gradient(135deg, #111827 0%, #1c273b 100%); border-left: 5px solid var(--accent-gold);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                    <div>
+                        <h2 id="welcome-heading" style="color:#fff; margin-bottom:0.3rem;">Welcome to the GISIS Virtual Classroom</h2>
+                        <p style="color:var(--text-muted); font-size:0.92rem;">
+                            Select any curriculum module below to study the complete 4-page lecture notes, field procedures, and doctrinal outlines.
+                        </p>
+                    </div>
+                    <div style="background:#080c14; padding:0.8rem 1.15rem; border-radius:6px; border:1px solid var(--border-color); font-size:0.84rem;">
+                        <div><strong style="color:var(--accent-gold);">Administration:</strong> Graham Stanley</div>
+                        <div><strong style="color:var(--accent-gold);">Honorary Vice Principal:</strong> Ranjit Biswas</div>
+                        <div><strong style="color:var(--accent-green);">Enrolled Cadets:</strong> <span id="active-cadet-count">0</span> Active</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="course-list-view" class="grid-2"></div>
+            <div id="course-detail-view" class="hidden"></div>
+        </div>
+
+        <!-- TAB B: STUDENT ROSTER -->
+        <div id="tab-roster" class="hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2>📋 Official College Roster &amp; Governance Directory</h2>
+                    <span class="badge-role">Verified Personnel</span>
+                </div>
+
+                <h3 style="color:var(--accent-gold); font-size:0.98rem; margin-bottom:0.6rem;">COLLEGE ADMINISTRATION &amp; LEADERSHIP</h3>
+                <div class="table-wrap" style="margin-bottom: 2rem;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Appointment</th>
+                                <th>Division</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>ADM-001</strong></td>
+                                <td><strong>Graham Stanley</strong></td>
+                                <td><span class="badge-role">Administration</span></td>
+                                <td>Institutional Governance, Security Studies &amp; Curriculum Oversight</td>
+                            </tr>
+                            <tr>
+                                <td><strong>VPR-002</strong></td>
+                                <td><strong>Ranjit Biswas</strong></td>
+                                <td><span class="badge-role" style="background:var(--accent-blue); color:#fff;">Honorary Vice Principal</span></td>
+                                <td>Academic Coordination, Investigative Training &amp; Cadet Standards</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="color:var(--accent-gold); font-size:0.98rem; margin-bottom:0.6rem;">APPROVED ENROLLED CADETS (<span id="roster-count">0</span>)</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cadet ID</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Background / Specialization</th>
+                                <th>Enrolled Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roster-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB C: EXAMINATIONS -->
+        <div id="tab-exams" class="hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2>✍️ Academy Examination &amp; Assessment Center</h2>
+                    <span style="color:var(--accent-gold); font-size:0.85rem;">Proctored Evaluation</span>
+                </div>
+                <div id="exams-container"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Submitted Examination Scripts &amp; Grades</h3>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cadet</th>
+                                <th>Examination</th>
+                                <th>Submitted</th>
+                                <th>Submitted Script</th>
+                                <th>Grade / Status</th>
+                                <th id="grade-action-th" class="hidden">Admin Grading</th>
+                            </tr>
+                        </thead>
+                        <tbody id="submissions-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB D: ADMIN COMMAND CENTER -->
+        <div id="tab-admin" class="hidden">
+            <div class="card" style="border-color: var(--accent-gold);">
+                <div class="card-header">
+                    <h2>🛡️ Administrator Command Center</h2>
+                    <span class="badge-role">Clearance: Administrator</span>
+                </div>
+
+                <h3 style="color:var(--accent-gold); margin-bottom:0.8rem;">1. Pending Student Registration Approvals (<span id="pending-count">0</span>)</h3>
+                <div id="pending-container" style="margin-bottom: 2rem;"></div>
+
+                <div class="grid-2">
+                    <!-- UPLOAD NEW COURSE -->
+                    <div style="background:#0c121e; padding:1.35rem; border-radius:6px; border:1px solid var(--border-color);">
+                        <h3 style="color:var(--accent-gold); margin-bottom:0.8rem;">2. Upload New Course &amp; 4-Page Lecture Text</h3>
+                        <form id="add-course-form">
+                            <div class="form-group">
+                                <label>Course Code (e.g., SEC-601)</label>
+                                <input type="text" id="new-c-code" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Course Title</label>
+                                <input type="text" id="new-c-title" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Department / Category</label>
+                                <input type="text" id="new-c-cat" placeholder="e.g., Global Counter-Terrorism" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Course Summary</label>
+                                <textarea id="new-c-sum" rows="2" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Module Outline</label>
+                                <textarea id="new-c-out" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Lecture Notes — Page 1</label>
+                                <textarea id="new-c-p1" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Lecture Notes — Page 2</label>
+                                <textarea id="new-c-p2" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Lecture Notes — Page 3</label>
+                                <textarea id="new-c-p3" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Lecture Notes — Page 4</label>
+                                <textarea id="new-c-p4" rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-gold" style="width:100%;">PUBLISH COURSE TO CLASSROOM</button>
+                        </form>
+                    </div>
+
+                    <!-- CREATE EXAM -->
+                    <div style="background:#0c121e; padding:1.35rem; border-radius:6px; border:1px solid var(--border-color);">
+                        <h3 style="color:var(--accent-blue); margin-bottom:0.8rem;">3. Create Academy Examination</h3>
+                        <form id="create-exam-form">
+                            <div class="form-group">
+                                <label>Associated Course</label>
+                                <select id="exam-course-select"></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Examination Title</label>
+                                <input type="text" id="exam-title" placeholder="e.g., Tactical Surveillance Final Assessment" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Instructions</label>
+                                <textarea id="exam-instructions" rows="2" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Examination Questions (One per line)</label>
+                                <textarea id="exam-questions" rows="9" placeholder="1. Question one...&#10;2. Question two..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-blue" style="width:100%;">DEPLOY EXAMINATION TO STUDENTS</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    Global Institute of Security &amp; Investigative Studies (GISIS) • Civilian Academic &amp; Professional Training Portal<br>
+    Administration: Graham Stanley &nbsp;|&nbsp; Honorary Vice Principal: Ranjit Biswas
+</footer>
+
+<script>
+// =============================================================================
+// CRYPTOGRAPHIC SHA-256 VERIFICATION (NO PLAINTEXT ADMIN CREDENTIALS EXPOSED)
+// =============================================================================
+const ADMIN_EMAIL_HASH = "e5b8875a785296eb34499be787a9bb2e1c4a0d6dc6f2021b20e25195e4c2a3a5";
+const ADMIN_PASS_HASH  = "801c69c5d3f75b7d2691e270ef94c25e0f4b7e2498a477607b28557c1483037c";
+
+async function sha256Hex(message) {
+    const msgBuffer = new TextEncoder().encode(message);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+// =============================================================================
+// INITIAL SEED DATA (5 COMPREHENSIVE COURSES x 4 PAGES EACH)
+// =============================================================================
+const SEED_COURSES = [
+    {
+        id: 1,
+        code: "INV-101",
+        title: "Foundations of Criminal Investigation & Case Management",
+        category: "Core Investigative Doctrine",
+        summary: "Comprehensive training in investigative logic, evidence evaluation, cognitive interviewing, legal thresholds, and major case file architecture.",
+        outline: "Module 1: Epistemology of Investigation & The Investigative Mindset\nModule 2: Legal Thresholds, Probable Cause & Rules of Evidence\nModule 3: Cognitive Interviewing & Human Source Handling\nModule 4: Major Case Management, Link Analysis & Courtroom Testimony",
+        p1: `<h3>PAGE 1: EPISTEMOLOGY OF INVESTIGATION & THE INVESTIGATIVE MINDSET</h3>
+<p><strong>1.1 Defining Modern Investigation:</strong> Criminal and security investigation is the systematic, lawful reconstruction of past events through the collection, preservation, verification, and synthesis of physical, digital, and testimonial evidence. Unlike intelligence analysis—which forecasts future threats using probabilistic assessments—investigation must meet strict evidentiary standards capable of withstanding adversarial cross-examination in a court of law.</p>
+<p><strong>1.2 Deductive, Inductive, and Abductive Reasoning:</strong></p>
+<ul>
+<li><strong>Deductive Reasoning:</strong> Moving from general forensic principles to specific conclusions (e.g., if arterial blood spatter requires high-velocity impact, and arterial spatter is present on the east wall, a high-velocity trauma event occurred near that vector).</li>
+<li><strong>Inductive Reasoning:</strong> Gathering specific observations across multiple incidents to formulate a broader operational pattern (e.g., identifying a serial offender's modus operandi across five jurisdictions).</li>
+<li><strong>Abductive Reasoning (Inference to the Best Explanation):</strong> Formulating working hypotheses from incomplete datasets, then systematically attempting to <em>falsify</em> each hypothesis rather than merely seeking confirming evidence.</li>
+</ul>
+<p><strong>1.3 Combating Cognitive Biases:</strong> The primary cause of investigative failure is premature closure and confirmation bias. Investigators must enforce the <em>Analysis of Competing Hypotheses (ACH)</em> framework: every plausible theory (including accidental cause, third-party involvement, or fabrication) is mapped against available facts. Evidence that disproves a hypothesis carries greater analytical weight than evidence that merely aligns with it.</p>`,
+        p2: `<h3>PAGE 2: LEGAL THRESHOLDS, SEARCH DOCTRINE & RULES OF EVIDENCE</h3>
+<p><strong>2.1 Hierarchy of Evidentiary Standards:</strong> Every investigative action corresponds to a specific legal threshold that governs civil liberties and admissibility:</p>
+<ul>
+<li><strong>Mere Suspicion / Hunch:</strong> Insufficient for detention or intrusion; permits only open-source observation in public spaces.</li>
+<li><strong>Reasonable Articulable Suspicion (RAS):</strong> Specific, objective facts that justify brief investigative detention and protective pat-downs.</li>
+<li><strong>Probable Cause:</strong> A fair probability, based on the totality of circumstances, that a crime has been committed and that specific evidence will be found in a designated location. Required for arrest and search warrants.</li>
+<li><strong>Beyond a Reasonable Doubt:</strong> The trial threshold required for conviction, where no logical alternative explanation exists from the evidence presented.</li>
+</ul>
+<p><strong>2.2 Fruit of the Poisonous Tree Doctrine:</strong> Any physical or digital evidence obtained through an unlawful search, coerced statement, or defective warrant is inadmissible, alongside any secondary evidence derived from that initial illegality. Investigators must maintain strict procedural discipline, utilizing <em>Independent Source</em> and <em>Inevitable Discovery</em> documentation where applicable.</p>
+<p><strong>2.3 Direct vs. Circumstantial Evidence:</strong> Direct evidence establishes a fact without inference (e.g., eyewitness identification, authenticated CCTV footage of the act). Circumstantial evidence requires logical inference (e.g., fingerprint on a weapon, cell-site location data). Contrary to popular myth, a cohesive web of corroborated circumstantial evidence is often statistically stronger and less prone to human error than standalone eyewitness testimony.</p>`,
+        p3: `<h3>PAGE 3: COGNITIVE INTERVIEWING & STATEMENT ANALYSIS</h3>
+<p><strong>3.1 Memory Retrieval Mechanics:</strong> Human memory does not operate like a video recorder; it is reconstructive and highly vulnerable to post-event contamination. Leading questions ("Was the suspect wearing a dark blue jacket?") permanently alter a witness's recall trace. Investigators must use open-ended, non-suggestive prompts.</p>
+<p><strong>3.2 The Four Pillars of the Cognitive Interview (CI):</strong></p>
+<ol>
+<li><strong>Context Reinstatement:</strong> Asking the witness to mentally reconstruct the environmental, emotional, and sensory context of the event (weather, sounds, smells, personal mood) prior to describing the incident.</li>
+<li><strong>Report Everything:</strong> Instructing the witness to verbalize every detail, regardless of how trivial or fragmented it seems, without self-editing.</li>
+<li><strong>Change Order:</strong> Having the witness recount the event backward from the final moment to the beginning, which disrupts rehearsed scripts and exposes fabricated narratives.</li>
+<li><strong>Change Perspective:</strong> Asking the witness to describe what the scene would have looked like from another physical vantage point in the room.</li>
+</ol>
+<p><strong>3.3 Written Statement Structure:</strong> Formal statements must follow chronological precision: (a) Witness credentials and relationship to parties; (b) Pre-incident activity; (c) Sensory perception of the core event (lighting, distance, obstructions, duration); (d) Post-incident actions; and (e) Verification declaration under penalty of perjury.</p>`,
+        p4: `<h3>PAGE 4: MAJOR CASE MANAGEMENT & COURTROOM PRESENTATION</h3>
+<p><strong>4.1 The Triangle of Major Case Management:</strong> Complex investigations rely on three synchronized pillars: (1) <em>The Investigative Team</em> (field operations, interviews, canvassing); (2) <em>The Intelligence/Analysis Unit</em> (link charts, timeline synchronization, financial flows); and (3) <em>The Disclosure & Exhibits Officer</em> (evidence indexing, chain of custody, redaction, and legal disclosure).</p>
+<p><strong>4.2 Chronological Timeline & Link Charting:</strong> Every phone call, financial transaction, CCTV timestamp, and witness sighting is normalized to Coordinated Universal Time (UTC) to eliminate device clock drift. Link charts differentiate between <em>confirmed relationships</em> (solid lines) and <em>unverified intelligence</em> (dashed lines).</p>
+<p><strong>4.3 Expert & Fact Witness Demeanor:</strong> When presenting findings in court or formal tribunals, the investigator must remain strictly impartial. Address the trier of fact (judge/jury), pause before answering cross-examination questions to allow counsel objections, concede minor limitations transparently, and never speculate beyond verified forensic or documentary records.</p>`
+    },
+    {
+        id: 2,
+        code: "CSI-202",
+        title: "Crime Scene Investigation (CSI) & Forensic Preservation",
+        category: "Forensic Operations",
+        summary: "Field protocols for crime scene containment, Locard's Exchange Principle, search patterns, biological/trace evidence packaging, and chain of custody.",
+        outline: "Module 1: First Responder Actions, Scene Security & Contamination Control\nModule 2: Systematic Search Patterns & Forensic Photography\nModule 3: Biological, Trace, Impression & Digital Evidence Collection\nModule 4: Chain of Custody Documentation & Scene Reconstruction",
+        p1: `<h3>PAGE 1: SCENE SECURITY, CONTAINMENT & LOCARD'S PRINCIPLE</h3>
+<p><strong>1.1 Locard's Exchange Principle:</strong> Formulated by Dr. Edmond Locard, the foundational axiom of forensic science states that <em>every contact leaves a trace</em>. Whenever an individual enters or exits a physical environment, microscopic or macroscopic matter (fibers, skin cells, soil, gunshot residue, digital logs) is transferred between the subject and the scene.</p>
+<p><strong>1.2 The Three-Tiered Perimeter System:</strong> Immediately upon arrival and confirmation that no active life-safety threats remain, investigators establish three concentric perimeters:</p>
+<ul>
+<li><strong>Inner Core Perimeter:</strong> The immediate focal point of the offense and primary entry/exit routes. Strictly restricted to the Lead Scene Examiner and Evidence Technician wearing full PPE (Tyvek suit, double nitrile gloves, hairnet, mask, boot covers).</li>
+<li><strong>Secondary Operational Perimeter:</strong> Staging area for command post, equipment deployment, waste disposal, and briefing logs.</li>
+<li><strong>Outer Public Perimeter:</strong> Crowd, media, and non-essential personnel barrier established well beyond the widest potential evidence dispersal radius.</li>
+</ul>
+<p><strong>1.3 Scene Entry Log:</strong> A dedicated officer maintains a continuous chronological log recording the full name, agency/role, badge/ID number, time of entry, and time of exit for every individual crossing the secondary perimeter.</p>`,
+        p2: `<h3>PAGE 2: FORENSIC PHOTOGRAPHY & SYSTEMATIC SEARCH PATTERNS</h3>
+<p><strong>2.1 Photographic Documentation Sequence:</strong> Nothing at a scene may be moved, touched, or altered until photographed in situ across three progressive scales:</p>
+<ol>
+<li><strong>Overall / Establishing Shots:</strong> Wide-angle overlapping photographs capturing all four corners of a room, exterior approaches, street signs, and entry/exit points to orient the viewer.</li>
+<li><strong>Mid-Range / Evidence-Establishing Shots:</strong> Photographs linking each specific item of evidence to a fixed structural landmark (e.g., showing a shell casing in relation to a doorway).</li>
+<li><strong>Close-Up / Examination Quality Shots:</strong> Macro photographs taken at a strict 90-degree perpendicular angle to the surface, captured first <em>without</em> a forensic scale, and immediately repeated <em>with</em> an L-shaped ABFO scale and evidence placard.</li>
+</ol>
+<p><strong>2.2 Search Pattern Selection:</strong></p>
+<ul>
+<li><strong>Grid Search:</strong> Two perpendicular strip searches forming a cross-hatch pattern; ideal for outdoor fields or large rooms requiring double-verification of minute trace items.</li>
+<li><strong>Zone / Quadrant Search:</strong> Dividing a complex structure or vehicle into numbered sectors assigned to individual examiners.</li>
+<li><strong>Spiral Search:</strong> Moving inward from the perimeter toward the focal point (or outward from a body) to prevent trampling central trace evidence.</li>
+</ul>`,
+        p3: `<h3>PAGE 3: EVIDENCE COLLECTION, PACKAGING & CONTAMINATION PREVENTION</h3>
+<p><strong>3.1 Breathable vs. Airtight Containers:</strong> Selecting improper packaging destroys forensic integrity:</p>
+<ul>
+<li><strong>Biological Evidence (Blood, Saliva, Semen, Tissue):</strong> Must be air-dried and packaged exclusively in <em>breathable paper bags, butcher paper, or cardboard boxes</em>. Sealing wet biological material in plastic traps moisture, accelerating bacterial growth that degrades DNA profiles within hours.</li>
+<li><strong>Volatile / Accelerant Debris (Arson):</strong> Must be sealed in clean, unused, unlined <em>metal paint cans</em> or glass mason jars with airtight lids to prevent hydrocarbon evaporation.</li>
+<li><strong>Trace Fibers, Hair & Glass:</strong> Packaged using a <em>druggist fold</em> (creased paper bindle) placed inside a secondary sealed paper envelope.</li>
+<li><strong>Digital Devices (Mobile Phones, Laptops):</strong> Isolated from cellular/Wi-Fi networks using calibrated <em>Faraday bags</em> or shielded containers to prevent remote wiping while preserving battery state for volatile RAM extraction.</li>
+</ul>
+<p><strong>3.2 Control / Elimination Samples:</strong> Alongside questioned evidence, technicians collect known reference standards—such as unstained carpet backing adjacent to a bloodstain, or elimination fingerprints/buccal swabs from legitimate residents and first responders.</p>`,
+        p4: `<h3>PAGE 4: CHAIN OF CUSTODY & BLOODSTAIN / TRAJECTORY RECONSTRUCTION</h3>
+<p><strong>4.1 Unbroken Chain of Custody:</strong> Every evidence package is sealed with tamper-evident forensic tape. The collector signs and dates <em>across the tape onto the package surface</em>. Every subsequent transfer—from scene technician to evidence vault, forensic laboratory, and courtroom—must be logged with exact timestamps, signatures, and purpose of transfer. Any unexplained gap renders the exhibit vulnerable to exclusion.</p>
+<p><strong>4.2 Ballistic Trajectory & Bloodstain Pattern Analysis (BPA):</strong></p>
+<ul>
+<li><strong>Angle of Impact:</strong> Calculated using the trigonometric ratio <code>sin(α) = Width / Length</code> of an elliptical blood drop. Circular drops (~90°) indicate vertical dripping, whereas elongated drops with tails indicate directional motion.</li>
+<li><strong>Area of Convergence:</strong> Extending lines along the long axes of multiple stains on a two-dimensional plane identifies the X, Y origin point; calculating impact angles yields the three-dimensional Z-axis height of the trauma event.</li>
+</ul>`
+    },
+    {
+        id: 3,
+        code: "SUR-303",
+        title: "Covert Surveillance, Countersurveillance & OSINT Operations",
+        category: "Field Tradecraft",
+        summary: "Operational principles of physical foot/mobile surveillance, stationary observation posts, countersurveillance detection routes, and open-source digital tracking.",
+        outline: "Module 1: Legal Governance & Ethical Boundaries of Surveillance\nModule 2: Foot Surveillance Formations (ABC Method & Progressive Boxes)\nModule 3: Mobile Vehicular Surveillance & Urban Hand-Offs\nModule 4: Countersurveillance, Surveillance Detection Routes (SDR) & OSINT",
+        p1: `<h3>PAGE 1: LEGAL GOVERNANCE & OPERATIONAL PLANNING</h3>
+<p><strong>1.1 Purpose & Proportionality:</strong> Surveillance is the covert, systematic observation of persons, places, or vehicles to gather intelligence on associations, routines, stash locations, and operational security habits. In civilian and law enforcement contexts alike, intrusive surveillance must satisfy necessity, proportionality, and statutory authorization.</p>
+<p><strong>1.2 The Pre-Surveillance Reconnaissance Brief:</strong> Before deploying a team, planners compile a comprehensive target package containing:</p>
+<ul>
+<li>High-resolution multi-angle photographs of the subject, noting immutable physical markers (gait, posture, ear structure, height relative to doorframes) rather than easily altered clothing.</li>
+<li>Known associates, vehicle registration numbers, make/model/color, and distinctive bumper stickers or body damage.</li>
+<li>Pattern-of-Life (PoL) baseline: commuting routes, transit hubs, favored commercial venues, and anti-surveillance habits.</li>
+<li>Emergency compromise protocols ("burn procedures") and cover-for-action stories tailored to the operational neighborhood.</li>
+</ul>`,
+        p2: `<h3>PAGE 2: FOOT SURVEILLANCE FORMATIONS & CROWD TRADECRAFT</h3>
+<p><strong>2.1 The ABC (Three-Operator) Foot Formation:</strong> Single-operator surveillance fails rapidly when a target turns corners or enters transit. The standard three-person team rotates positions continuously:</p>
+<ul>
+<li><strong>Operator A (The Eye):</strong> Maintains direct visual contact behind the target at a distance dictated by pedestrian density. Calls movements concisely over covert comms.</li>
+<li><strong>Operator B (Backup):</strong> Trails behind Operator A on the same side of the street, ready to assume the "Eye" position immediately if the target slows down, stops to check reflections, or turns a corner.</li>
+<li><strong>Operator C (Parallel / Cross-Street):</strong> Operates on the opposite sidewalk slightly ahead or abeam of the target, covering cross-streets and building entrances invisible to Operator A.</li>
+</ul>
+<p><strong>2.2 Managing Pinch Points:</strong> Elevators, turnstiles, revolving doors, and boarding queues are high-risk compromise zones. Operators avoid entering an elevator alone with a target; instead, one operator boards while another takes the stairs or next car to cover lobby exits, or positions an operator at the primary building perimeter exit.</p>`,
+        p3: `<h3>PAGE 3: MOBILE VEHICULAR SURVEILLANCE & BOX FORMATIONS</h3>
+<p><strong>3.1 Mobile Distance & Lane Discipline:</strong> In vehicular operations, the primary ("eyeball") vehicle maintains at least one to two buffer cars between itself and the target in moderate traffic, dropping back on open highways where brake lights and turn signals are visible from far distances. Operators never lock eyes with the target's rearview mirror and avoid abrupt lane changes immediately following the target.</p>
+<p><strong>3.2 The Progressive Box Technique:</strong> When tracking a high-awareness target in urban grids, a four-vehicle team forms a moving perimeter box:</p>
+<ul>
+<li><strong>Lead Vehicle:</strong> Travels <em>ahead</em> of the target on the same route, observing the target through mirrors and reporting turns before the target reaches intersections.</li>
+<li><strong>Trail Vehicle:</strong> Follows behind buffer traffic.</li>
+<li><strong>Left & Right Parallel Vehicles:</strong> Travel on adjacent parallel avenues, ready to intercept if the target executes a sudden 90-degree turn.</li>
+</ul>
+<p><strong>3.3 Static Observation Posts (OPs):</strong> Long-duration stationary monitoring utilizes disguised commercial vehicles, rented vantage apartments, or concealed rural hides, maintaining strict light discipline (no interior dome lights, matte-black lens hoods) and continuous time-stamped photographic logs.</p>`,
+        p4: `<h3>PAGE 4: COUNTERSURVEILLANCE & OPEN-SOURCE INTELLIGENCE (OSINT)</h3>
+<p><strong>4.1 Surveillance Detection Routes (SDRs):</strong> Experienced targets test for tails by executing deliberate maneuvers: sudden U-turns, entering dead-end streets, stepping onto a train and jumping off right as doors close, walking briskly around a blind corner and freezing to watch who rushes around after them, or utilizing reflective shop windows. When a target conducts an SDR, the "Eye" must <em>walk past</em> without reacting while a parallel operator picks up coverage.</p>
+<p><strong>4.2 Digital & OSINT Augmentation:</strong> Modern physical surveillance is paired with passive Open-Source Intelligence:</p>
+<ul>
+<li><strong>Chronospatial Analysis:</strong> Cross-referencing timestamps, sun-angle shadows, architectural features, and metadata from public social media posts to verify physical locations.</li>
+<li><strong>Corporate & Vessel Registries:</strong> Tracing shell companies, beneficial ownership filings, and Automatic Identification System (AIS) maritime transponders to map logistical networks before deploying field teams.</li>
+</ul>`
+    },
+    {
+        id: 4,
+        code: "REC-404",
+        title: "Tactical Reconnaissance, Threat Assessment & Counter-Terrorism",
+        category: "Global Security & Intelligence",
+        summary: "Area reconnaissance, critical infrastructure vulnerability assessment, terrorist attack cycle analysis, and protective intelligence operations.",
+        outline: "Module 1: Principles of Reconnaissance (Area, Zone & Route Recon)\nModule 2: The Terrorist Attack Cycle & Pre-Incident Indicators\nModule 3: Critical Infrastructure Vulnerability & Red-Teaming\nModule 4: Protective Intelligence & Behavioral Threat Assessment",
+        p1: `<h3>PAGE 1: PRINCIPLES OF SECURITY RECONNAISSANCE</h3>
+<p><strong>1.1 Reconnaissance Fundamentals:</strong> Reconnaissance is a mission undertaken to obtain, by visual observation or technical detection methods, accurate information about the terrain, infrastructure, and hostile activity within a defined Area of Operations (AO). Effective reconnaissance adheres to four core rules: (1) Orient on the intelligence objective; (2) Report all information rapidly and accurately; (3) Retain freedom of maneuver; and (4) Avoid decisive engagement or compromise.</p>
+<p><strong>1.2 Classifications of Reconnaissance:</strong></p>
+<ul>
+<li><strong>Area Reconnaissance:</strong> Focused intelligence gathering on a specific compound, port facility, border crossing, or urban block, documenting access control points, blind spots, camera fields-of-view, and response times.</li>
+<li><strong>Route Reconnaissance:</strong> Detailed assessment of a transit corridor used by VIPs or high-value cargo, identifying choke points (bridges, tunnels, construction bottlenecks), ambush sites, hospital trauma centers, and alternate extraction arteries.</li>
+<li><strong>Zone Reconnaissance:</strong> Comprehensive mapping of an entire geographic district to identify safe houses, illicit logistics hubs, and population sentiment.</li>
+</ul>`,
+        p2: `<h3>PAGE 2: THE TERRORIST ATTACK CYCLE & PRE-INCIDENT INDICATORS</h3>
+<p><strong>2.1 Breaking the Attack Cycle:</strong> Violent extremist and terrorist operations rarely occur spontaneously; they follow a structured operational lifecycle. Security reconnaissance aims to detect and disrupt threats during the vulnerable pre-attack phases:</p>
+<ol>
+<li><strong>Phase 1 — Broad Target Selection:</strong> Identifying symbolic, economic, or soft targets offering high impact.</li>
+<li><strong>Phase 2 — Intelligence Gathering & Hostile Surveillance:</strong> Adversary operatives photograph security posts, test guard response times, measure vehicle barrier gaps, and map shift changes. <em>(Primary window for counter-reconnaissance detection).</em></li>
+<li><strong>Phase 3 — Specific Target Selection & Planning:</strong> Finalizing weapon systems, infiltration routes, and escape plans.</li>
+<li><strong>Phase 4 — Pre-Attack Deployment & Rehearsal:</strong> Procuring precursors, assembling devices in safe houses, and conducting dry runs.</li>
+<li><strong>Phase 5 — Execution:</strong> Launching the kinetic or cyber-physical assault.</li>
+<li><strong>Phase 6 — Escape & Exploitation:</strong> Exfiltration and media propaganda dissemination.</li>
+</ol>
+<p><strong>2.2 Behavioral & Physical Pre-Incident Indicators:</strong> Security personnel must log anomalies such as individuals sketching or measuring perimeter fences, abandoned bags placed near structural load-bearing columns, vehicles loitering near shift-change gates, or unusual bulk purchases of chemical precursors.</p>`,
+        p3: `<h3>PAGE 3: CRITICAL INFRASTRUCTURE VULNERABILITY & RED-TEAMING</h3>
+<p><strong>3.1 The CARVER Target Analysis Matrix:</strong> Security planners evaluate facilities from an adversary's perspective using the six-factor CARVER methodology (scored 1–5):</p>
+<ul>
+<li><strong>Criticality:</strong> How severely does loss of this asset disrupt broader operations?</li>
+<li><strong>Accessibility:</strong> How easily can an unauthorized actor reach the asset?</li>
+<li><strong>Recuperability:</strong> How long will it take to repair or replace the damaged component?</li>
+<li><strong>Vulnerability:</strong> Do existing physical and cyber defenses resist the adversary's known capabilities?</li>
+<li><strong>Effect:</strong> What is the political, economic, or psychological fallout?</li>
+<li><strong>Recognizability:</strong> How easily can the target be identified under adverse weather or lighting?</li>
+</ul>
+<p><strong>3.2 Defense-in-Depth Architecture:</strong> Effective physical security layers concentric rings: (1) <em>Deterrence</em> (lighting, signage, visible patrols); (2) <em>Detection</em> (intrusion sensors, perimeter analytics); (3) <em>Delay</em> (rated bollards, turnstiles, reinforced doors); and (4) <em>Response</em> (armed/tactical reaction force arriving before delay barriers are breached).</p>`,
+        p4: `<h3>PAGE 4: PROTECTIVE INTELLIGENCE & THREAT ASSESSMENT</h3>
+<p><strong>4.1 Pathway to Targeted Violence:</strong> Behavioral threat assessment distinguishes between individuals who <em>make a threat</em> (vocalizing anger) and individuals who <em>pose a threat</em> (actively preparing violence). Research across targeted attacks demonstrates a consistent behavioral pathway: <em>Grievance &rarr; Ideation &rarr; Research &amp; Planning &rarr; Preparation &rarr; Breach &rarr; Attack</em>.</p>
+<p><strong>4.2 Protective Advance Operations:</strong> When securing high-profile officials, humanitarian delegations, or key witnesses, the Advance Team inspects venues 24–72 hours prior: vetting venue staff, sweeping HVAC and electrical rooms, establishing a secure "safe haven" room with independent communications, designating primary/secondary motorcade routes, and coordinating directly with local emergency surgical teams.</p>`
+    },
+    {
+        id: 5,
+        code: "CTR-505",
+        title: "Counter-Trafficking Operations: Narcotics & Human Trafficking",
+        category: "Transnational Crime",
+        summary: "Investigating transnational drug cartels, precursor supply chains, clandestine labs, human trafficking networks, victim-centered rescue, and illicit financial flows.",
+        outline: "Module 1: Global Narcotics Supply Chains, Synthetic Drugs & Clandestine Labs\nModule 2: Human Trafficking Typologies (Labor, Sex & Organ Exploitation)\nModule 3: Victim-Centered Trauma-Informed Investigation & Rescue Protocols\nModule 4: Financial Intelligence, Cryptocurrency Tracing & Asset Forfeiture",
+        p1: `<h3>PAGE 1: NARCOTICS SUPPLY CHAINS & CLANDESTINE LABORATORIES</h3>
+<p><strong>1.1 Structural Architecture of Transnational Cartels:</strong> Modern narcotics syndicates operate like decentralized multinational corporations divided into specialized cells: (1) Cultivation & Precursor Sourcing; (2) Chemical Synthesis/Refining; (3) Transnational Logistics & Maritime/Air Concealment; (4) Wholesale Distribution; and (5) Money Laundering.</p>
+<p><strong>1.2 Synthetic Drug Trends & Precursor Diversion:</strong> Unlike plant-based narcotics (cocaine, heroin) constrained by agricultural seasons and geography, synthetic opioids (fentanyl analogues, nitazenes) and amphetamine-type stimulants can be manufactured anywhere using dual-use industrial precursors. Investigators track precursor diversions by monitoring abnormal import volumes of reagents, pill presses, and industrial glassware.</p>
+<p><strong>1.3 Clandestine Lab Safety & Indicators:</strong> Field officers identifying suspected illicit labs must <em>never</em> enter without specialized HazMat ventilation teams due to lethal phosphine gas, volatile ether vapors, and booby traps. External indicators include blackened windows, intense chemical odors (cat urine, ether, ammonia), corroded metal fixtures, discarded chemical drums with defaced labels, and excessive exhaust fans running continuously.</p>`,
+        p2: `<h3>PAGE 2: HUMAN TRAFFICKING TYPOLOGIES & RECRUITMENT MECHANISMS</h3>
+<p><strong>2.1 Distinguishing Human Trafficking from Migrant Smuggling:</strong></p>
+<ul>
+<li><strong>Migrant Smuggling:</strong> Facilitating the illegal cross-border entry of a consenting person for financial gain; the transaction ends upon arrival.</li>
+<li><strong>Human Trafficking:</strong> The recruitment, transportation, transfer, harboring, or receipt of persons by means of <em>threat, force, coercion, abduction, fraud, or abuse of vulnerability</em> for the purpose of exploitation. Trafficking requires <strong>no cross-border movement</strong>—victims are frequently exploited within their own home cities.</li>
+</ul>
+<p><strong>2.2 The AMP Legal Framework (Act – Means – Purpose):</strong> To establish human trafficking (except in cases involving minors under 18, where <em>Means</em> need not be proven), investigators document all three elements: (1) <strong>Act</strong> (recruiting, harboring, transporting); (2) <strong>Means</strong> (debt bondage, passport confiscation, physical violence, threats to family, psychological manipulation); and (3) <strong>Purpose</strong> (forced labor, commercial sexual exploitation, forced criminality/scam compounds, or organ removal).</p>`,
+        p3: `<h3>PAGE 3: VICTIM-CENTERED INVESTIGATION & RESCUE OPERATIONS</h3>
+<p><strong>3.1 Trauma-Informed Engagement:</strong> Trafficking survivors frequently suffer from complex PTSD, Stockholm-style trauma bonding, distrust of authorities, and fear of deportation or prosecution. Treating victims as criminal suspects destroys cooperation and violates human rights standards.</p>
+<p><strong>3.2 Tactical Raid & Rescue Synchronization:</strong></p>
+<ul>
+<li><strong>Separation & Immediate Care:</strong> During enforcement operations, suspected traffickers must be immediately separated from victims out of sight and earshot. Female officers, independent certified interpreters (never companions or employers), and NGO trauma advocates should engage survivors immediately with food, water, medical care, and secure shelter.</li>
+<li><strong>Corroborative Evidence Focus:</strong> Because trauma impairs victim recall and court testimony can re-traumatize survivors, investigators build <em>evidence-led prosecutions</em> using hotel ledgers, online escort/job advertisements, CCTV, mobile extraction logs, DNA, and financial records so the case does not rest solely on victim testimony.</li>
+</ul>`,
+        p4: `<h3>PAGE 4: FINANCIAL INTELLIGENCE & ILLICIT ASSET FORFEITURE</h3>
+<p><strong>4.1 Follow the Money:</strong> Dismantling trafficking and narcotics syndicates requires seizing their operational capital. Arresting street-level couriers merely triggers replacement; freezing command-level liquidity collapses the network.</p>
+<p><strong>4.2 Laundering Mechanisms & Typologies:</strong></p>
+<ul>
+<li><strong>Trade-Based Money Laundering (TBML):</strong> Over-invoicing or under-invoicing legitimate import/export shipments (textiles, electronics, agricultural goods) to transfer illicit value across borders disguised as commercial trade.</li>
+<li><strong>Informal Value Transfer Systems (IVTS / Hawala):</strong> Trust-based broker networks settling international debts without physical wire transfers, leaving minimal traditional banking footprints.</li>
+<li><strong>Cryptocurrency & Mixing Services:</strong> Tracing illicit wallets across public blockchains using clustering heuristics, identifying fiat off-ramps at centralized exchanges where Know-Your-Customer (KYC) subpoenas reveal beneficial identities.</li>
+</ul>`
+    }
+];
+
+const SEED_EXAMS = [
+    {
+        id: 1,
+        course_code: "INV-101",
+        title: "INV-101: Mid-Term Investigative Doctrine Assessment",
+        instructions: "Answer all scenario questions thoroughly referencing Locard's Exchange Principle, Chain of Custody, and Cognitive Interviewing protocols.",
+        questions: "1. Explain how confirmation bias compromises early-stage criminal investigations and list three structural safeguards against tunnel vision.\n2. Detail the exact documentation sequence required to maintain an unbroken Chain of Custody for digital storage media.\n3. Contrast the Cognitive Interview (CI) technique with standard accusatory questioning when interviewing a traumatized witness."
+    }
+];
+
+// =============================================================================
+// STATE MANAGEMENT (LOCALSTORAGE DATABASE)
+// =============================================================================
+function initStorage() {
+    if (!localStorage.getItem("gisis_students")) {
+        localStorage.setItem("gisis_students", JSON.stringify([]));
+    }
+    if (!localStorage.getItem("gisis_courses")) {
+        localStorage.setItem("gisis_courses", JSON.stringify(SEED_COURSES));
+    }
+    if (!localStorage.getItem("gisis_exams")) {
+        localStorage.setItem("gisis_exams", JSON.stringify(SEED_EXAMS));
+    }
+    if (!localStorage.getItem("gisis_submissions")) {
+        localStorage.setItem("gisis_submissions", JSON.stringify([]));
+    }
+}
+
+function getStudents() { return JSON.parse(localStorage.getItem("gisis_students") || "[]"); }
+function saveStudents(u) { localStorage.setItem("gisis_students", JSON.stringify(u)); }
+function getCourses() { return JSON.parse(localStorage.getItem("gisis_courses") || "[]"); }
+function saveCourses(c) { localStorage.setItem("gisis_courses", JSON.stringify(c)); }
+function getExams() { return JSON.parse(localStorage.getItem("gisis_exams") || "[]"); }
+function saveExams(e) { localStorage.setItem("gisis_exams", JSON.stringify(e)); }
+function getSubmissions() { return JSON.parse(localStorage.getItem("gisis_submissions") || "[]"); }
+function saveSubmissions(s) { localStorage.setItem("gisis_submissions", JSON.stringify(s)); }
+
+let currentUser = null;
+
+function showAlert(targetId, msg, type = "success") {
+    const box = document.getElementById(targetId);
+    box.innerHTML = `<div id="alert-box" class="alert-${type}">${msg}</div>`;
+    setTimeout(() => { box.innerHTML = ""; }, 6000);
+}
+
+// =============================================================================
+// AUTHENTICATION HANDLERS (STRICT EMAIL + PASSWORD, HASHED ADMIN CHECK)
+// =============================================================================
+document.getElementById("login-form").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const emailInput = document.getElementById("login-email").value.trim().toLowerCase();
+    const passInput = document.getElementById("login-password").value;
+
+    if (!emailInput.includes("@")) {
+        showAlert("lock-alert", "A valid email address is compulsory for login.", "danger");
+        return;
+    }
+
+    // 1. Check Administrator via SHA-256 Digest Comparison
+    const [emailDigest, passDigest] = await Promise.all([
+        sha256Hex(emailInput),
+        sha256Hex(passInput)
+    ]);
+
+    if (emailDigest === ADMIN_EMAIL_HASH && passDigest === ADMIN_PASS_HASH) {
+        currentUser = {
+            id: 0,
+            full_name: "Graham Stanley",
+            email: emailInput,
+            role: "admin",
+            status: "approved",
+            code: "ADM-001"
+        };
+        sessionStorage.setItem("gisis_session", JSON.stringify(currentUser));
+        this.reset();
+        enterPortal();
+        return;
+    }
+
+    // 2. Check Registered Students
+    const students = getStudents();
+    const found = students.find(u => u.email.toLowerCase() === emailInput && u.password === passInput);
+
+    if (!found) {
+        showAlert("lock-alert", "Invalid email or password. Access to the College remains locked.", "danger");
+        return;
+    }
+    if (found.status !== "approved") {
+        showAlert("lock-alert", "Your registration is currently PENDING Administration approval. Access is restricted until cleared.", "warning");
+        return;
+    }
+
+    currentUser = found;
+    sessionStorage.setItem("gisis_session", JSON.stringify(found));
+    this.reset();
+    enterPortal();
+});
+
+document.getElementById("register-form").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const full_name = document.getElementById("reg-name").value.trim();
+    const email = document.getElementById("reg-email").value.trim().toLowerCase();
+    const password = document.getElementById("reg-password").value;
+    const bg = document.getElementById("reg-bg").value.trim();
+    const motivation = document.getElementById("reg-motivation").value.trim();
+
+    const emailDigest = await sha256Hex(email);
+    const students = getStudents();
+
+    if (emailDigest === ADMIN_EMAIL_HASH || students.some(u => u.email.toLowerCase() === email)) {
+        showAlert("lock-alert", "An application or account with this email already exists.", "warning");
+        return;
+    }
+
+    const newId = students.length ? Math.max(...students.map(u => u.id)) + 1 : 1;
+    students.push({
+        id: newId,
+        full_name,
+        email,
+        password,
+        role: "student",
+        status: "pending",
+        bg,
+        motivation,
+        code: "STU-" + (100 + newId),
+        created_at: new Date().toISOString().slice(0, 10)
+    });
+    saveStudents(students);
+    this.reset();
+    showAlert("lock-alert", "Application submitted successfully. Your account remains locked until approved by Administration.", "success");
+});
+
+function logout() {
+    currentUser = null;
+    sessionStorage.removeItem("gisis_session");
+    document.getElementById("authenticated-portal").classList.add("hidden");
+    document.getElementById("locked-portal").classList.remove("hidden");
+    showAlert("lock-alert", "Session terminated. College portal locked.", "warning");
+}
+
+function enterPortal() {
+    document.getElementById("locked-portal").classList.add("hidden");
+    document.getElementById("authenticated-portal").classList.remove("hidden");
+    document.getElementById("user-badge").textContent = `${currentUser.full_name} (${currentUser.role})`;
+    document.getElementById("welcome-heading").textContent = `Welcome to the GISIS Virtual Classroom, ${currentUser.full_name}`;
+
+    if (currentUser.role === "admin") {
+        document.getElementById("nav-admin").classList.remove("hidden");
+        document.getElementById("grade-action-th").classList.remove("hidden");
+    } else {
+        document.getElementById("nav-admin").classList.add("hidden");
+        document.getElementById("grade-action-th").classList.add("hidden");
+    }
+
+    switchTab("classroom");
+}
+
+// =============================================================================
+// NAVIGATION & RENDERING
+// =============================================================================
+function switchTab(tabName) {
+    ["classroom", "roster", "exams", "admin"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add("hidden");
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (navBtn) navBtn.classList.remove("active-nav");
+    });
+
+    document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+    const activeBtn = document.getElementById(`nav-${tabName}`);
+    if (activeBtn) activeBtn.classList.add("active-nav");
+
+    if (tabName === "classroom") renderCourses();
+    if (tabName === "roster") renderRoster();
+    if (tabName === "exams") renderExams();
+    if (tabName === "admin") renderAdmin();
+}
+
+function renderCourses() {
+    const courses = getCourses();
+    const approvedStudents = getStudents().filter(u => u.status === "approved");
+    document.getElementById("active-cadet-count").textContent = approvedStudents.length;
+
+    document.getElementById("course-detail-view").classList.add("hidden");
+    const listView = document.getElementById("course-list-view");
+    listView.classList.remove("hidden");
+
+    listView.innerHTML = courses.map(c => `
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+                    <span class="badge-role">${c.code}</span>
+                    <span style="color:var(--accent-blue); font-size:0.8rem; font-weight:700;">${c.category}</span>
+                </div>
+                <h3 style="color:#fff; font-size:1.2rem; margin-bottom:0.6rem;">${c.title}</h3>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">${c.summary}</p>
+                <div style="background:#080c14; padding:0.85rem; border-radius:5px; border:1px solid var(--border-color); margin-bottom:1.2rem;">
+                    <strong style="color:var(--accent-gold); font-size:0.78rem; display:block; margin-bottom:0.35rem;">SYLLABUS OUTLINE:</strong>
+                    <pre style="font-family:inherit; white-space:pre-wrap; font-size:0.82rem; color:#cbd5e1;">${c.outline}</pre>
+                </div>
+            </div>
+            <button class="btn btn-gold" style="width:100%;" onclick="openCourse(${c.id})">
+                OPEN 4-PAGE LECTURE NOTES &amp; DOCTRINE &rarr;
+            </button>
+        </div>
+    `).join("");
+}
+
+function openCourse(id) {
+    const course = getCourses().find(c => c.id === id);
+    if (!course) return;
+
+    document.getElementById("course-list-view").classList.add("hidden");
+    const detail = document.getElementById("course-detail-view");
+    detail.classList.remove("hidden");
+
+    detail.innerHTML = `
+        <div style="margin-bottom: 1rem;">
+            <button class="btn btn-outline btn-sm" onclick="renderCourses()">&larr; Back to All Courses</button>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <span class="badge-role">${course.code} — ${course.category}</span>
+                    <h2 style="margin-top:0.5rem; font-size:1.5rem;">${course.title}</h2>
+                </div>
+                <div style="text-align:right; font-size:0.84rem; color:var(--text-muted);">
+                    <div>Administration: <strong style="color:var(--accent-gold);">Graham Stanley</strong></div>
+                    <div>Hon. Vice Principal: <strong style="color:var(--accent-gold);">Ranjit Biswas</strong></div>
+                </div>
+            </div>
+            <p style="color:#cbd5e1; margin-bottom:1rem;">${course.summary}</p>
+            <div style="background:#080c14; padding:1rem; border-radius:6px; border:1px solid var(--border-color);">
+                <strong style="color:var(--accent-gold); font-size:0.84rem;">COMPLETE COURSE OUTLINE:</strong>
+                <pre style="font-family:inherit; white-space:pre-wrap; color:#e2e8f0; margin-top:0.4rem; font-size:0.9rem;">${course.outline}</pre>
+            </div>
+        </div>
+
+        <div class="lecture-page"><span class="page-tag">LECTURE MODULE — PAGE 1 OF 4</span>${course.p1}</div>
+        <div class="lecture-page"><span class="page-tag">LECTURE MODULE — PAGE 2 OF 4</span>${course.p2}</div>
+        <div class="lecture-page"><span class="page-tag">LECTURE MODULE — PAGE 3 OF 4</span>${course.p3}</div>
+        <div class="lecture-page"><span class="page-tag">LECTURE MODULE — PAGE 4 OF 4</span>${course.p4}</div>
+    `;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderRoster() {
+    const students = getStudents().filter(u => u.status === "approved");
+    document.getElementById("roster-count").textContent = students.length;
+    document.getElementById("roster-tbody").innerHTML = students.length ? students.map(s => `
+        <tr>
+            <td><strong>${s.code}</strong></td>
+            <td>${s.full_name}</td>
+            <td>${s.email}</td>
+            <td>${s.bg}</td>
+            <td>${s.created_at}</td>
+        </tr>
+    `).join("") : `<tr><td colspan="5" style="color:var(--text-muted);">No approved cadets enrolled yet.</td></tr>`;
+}
+
+function renderExams() {
+    const exams = getExams();
+    document.getElementById("exams-container").innerHTML = exams.map(ex => `
+        <div style="background:#0c121e; border:1px solid var(--border-color); border-radius:6px; padding:1.3rem; margin-bottom:1.3rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <h3 style="color:#fff;">${ex.title}</h3>
+                <span class="badge-role">${ex.course_code}</span>
+            </div>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:0.8rem;"><em>Instructions: ${ex.instructions}</em></p>
+            <div style="background:#060911; padding:1rem; border-radius:5px; border-left:3px solid var(--accent-blue); margin-bottom:1rem;">
+                <pre style="font-family:inherit; white-space:pre-wrap; color:#e2e8f0; font-size:0.92rem;">${ex.questions}</pre>
+            </div>
+            <form onsubmit="submitExam(event, ${ex.id})">
+                <div class="form-group">
+                    <label>Your Detailed Examination Answers:</label>
+                    <textarea id="ans-${ex.id}" rows="4" placeholder="Write numbered answers referencing course principles..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold">SUBMIT EXAMINATION FOR GRADING</button>
+            </form>
+        </div>
+    `).join("");
+
+    let subs = getSubmissions();
+    if (currentUser.role !== "admin") {
+        subs = subs.filter(s => s.user_email === currentUser.email);
+    }
+
+    document.getElementById("submissions-tbody").innerHTML = subs.length ? subs.map(s => `
+        <tr>
+            <td>${s.user_name}</td>
+            <td>${s.exam_title}</td>
+            <td>${s.submitted_at}</td>
+            <td style="max-width:300px; white-space:pre-wrap; font-size:0.83rem;">${s.answers}</td>
+            <td><strong style="color:var(--accent-green);">${s.score}</strong></td>
+            ${currentUser.role === "admin" ? `
+            <td>
+                <div style="display:flex; gap:6px;">
+                    <input type="text" id="grade-in-${s.id}" placeholder="e.g., 95% Distinction" style="padding:4px 8px; width:150px;">
+                    <button class="btn btn-green btn-sm" onclick="gradeSub(${s.id})">Grade</button>
+                </div>
+            </td>` : ""}
+        </tr>
+    `).join("") : `<tr><td colspan="6" style="color:var(--text-muted);">No examination scripts submitted yet.</td></tr>`;
+}
+
+function submitExam(e, examId) {
+    e.preventDefault();
+    const exam = getExams().find(x => x.id === examId);
+    const answers = document.getElementById(`ans-${examId}`).value.trim();
+    const subs = getSubmissions();
+    subs.push({
+        id: Date.now(),
+        exam_id: examId,
+        exam_title: exam.title,
+        user_name: currentUser.full_name,
+        user_email: currentUser.email,
+        answers,
+        score: "Pending Review",
+        submitted_at: new Date().toISOString().slice(0, 16).replace("T", " ")
+    });
+    saveSubmissions(subs);
+    document.getElementById(`ans-${examId}`).value = "";
+    showAlert("app-alert", "Examination script submitted for faculty grading.", "success");
+    renderExams();
+}
+
+function gradeSub(subId) {
+    const val = document.getElementById(`grade-in-${subId}`).value.trim();
+    if (!val) return;
+    const subs = getSubmissions();
+    const target = subs.find(s => s.id === subId);
+    if (target) target.score = val;
+    saveSubmissions(subs);
+    showAlert("app-alert", "Examination grade recorded.", "success");
+    renderExams();
+}
+
+// =============================================================================
+// ADMIN COMMAND PANEL FUNCTIONS
+// =============================================================================
+function renderAdmin() {
+    const pending = getStudents().filter(u => u.status === "pending");
+    document.getElementById("pending-count").textContent = pending.length;
+
+    const container = document.getElementById("pending-container");
+    if (!pending.length) {
+        container.innerHTML = `<p style="color:var(--text-muted);">No pending cadet applications awaiting approval.</p>`;
+    } else {
+        container.innerHTML = `
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Applicant Name</th>
+                            <th>Email</th>
+                            <th>Background Vetting</th>
+                            <th>Purpose / Motivation</th>
+                            <th>Decision</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${pending.map(u => `
+                            <tr>
+                                <td><strong>${u.full_name}</strong></td>
+                                <td>${u.email}</td>
+                                <td>${u.bg}</td>
+                                <td>${u.motivation}</td>
+                                <td style="white-space:nowrap;">
+                                    <button class="btn btn-green btn-sm" onclick="approveUser(${u.id})">Approve</button>
+                                    <button class="btn btn-red btn-sm" onclick="rejectUser(${u.id})">Reject</button>
+                                </td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+
+    const courses = getCourses();
+    document.getElementById("exam-course-select").innerHTML = courses.map(c =>
+        `<option value="${c.code}">${c.code} — ${c.title}</option>`
+    ).join("");
+}
+
+function approveUser(id) {
+    const students = getStudents();
+    const u = students.find(x => x.id === id);
+    if (u) u.status = "approved";
+    saveStudents(students);
+    showAlert("app-alert", `Applicant ${u.full_name} approved (${u.code}) and granted classroom access.`, "success");
+    renderAdmin();
+}
+
+function rejectUser(id) {
+    const students = getStudents().filter(x => x.id !== id);
+    saveStudents(students);
+    showAlert("app-alert", "Applicant rejected and removed from queue.", "warning");
+    renderAdmin();
+}
+
+document.getElementById("add-course-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const formatPage = txt => txt.includes("<") ? txt : `<p>${txt.replace(/\n/g, "<br>")}</p>`;
+    const courses = getCourses();
+    const newId = courses.length ? Math.max(...courses.map(c => c.id)) + 1 : 1;
+
+    courses.push({
+        id: newId,
+        code: document.getElementById("new-c-code").value.trim(),
+        title: document.getElementById("new-c-title").value.trim(),
+        category: document.getElementById("new-c-cat").value.trim(),
+        summary: document.getElementById("new-c-sum").value.trim(),
+        outline: document.getElementById("new-c-out").value.trim(),
+        p1: formatPage(document.getElementById("new-c-p1").value),
+        p2: formatPage(document.getElementById("new-c-p2").value),
+        p3: formatPage(document.getElementById("new-c-p3").value),
+        p4: formatPage(document.getElementById("new-c-p4").value)
+    });
+    saveCourses(courses);
+    this.reset();
+    showAlert("app-alert", "New course and 4-page lecture notes published to the Classroom.", "success");
+    renderAdmin();
+});
+
+document.getElementById("create-exam-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const exams = getExams();
+    const newId = exams.length ? Math.max(...exams.map(x => x.id)) + 1 : 1;
+    exams.push({
+        id: newId,
+        course_code: document.getElementById("exam-course-select").value,
+        title: document.getElementById("exam-title").value.trim(),
+        instructions: document.getElementById("exam-instructions").value.trim(),
+        questions: document.getElementById("exam-questions").value.trim()
+    });
+    saveExams(exams);
+    this.reset();
+    showAlert("app-alert", "New examination deployed to the Assessment Center.", "success");
+});
+
+// =============================================================================
+// BOOTSTRAP ON PAGE LOAD
+// =============================================================================
+initStorage();
+const savedSession = sessionStorage.getItem("gisis_session");
+if (savedSession) {
+    currentUser = JSON.parse(savedSession);
+    enterPortal();
+}
+</script>
+</body>
+</html>
